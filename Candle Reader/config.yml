@@ -1,0 +1,52 @@
+# config.yml
+exchange: coinbase
+symbol: "DOGE/USD"
+timeframe: "1m"
+
+# data source: "ccxt" or "csv"
+data_source: "ccxt"
+years: 1                         # how far back to pull when using ccxt
+csv_path: ""                     # set path if data_source = csv
+
+data:
+  limit_per_call: 1000
+  sleep_sec: 0.4
+  max_rows: 1800000
+
+sizing:
+  fixed_spend_quote: 50.0
+
+gates:
+  min_atr_bps: 3               # ATR regime filter (basis points) 8 default / 3 (Aggresive) / 5 (Moderate)
+
+stops_targets:
+  sl_atr_mult: 1.0            #1.0 Default
+  tp_atr_mult: 1.5            #1.5 default
+  tp_min_abs: 0.0
+  tp_min_bps: 0
+  rr_min: 1.40
+  rr_max: 1.55
+
+fees:
+  taker_fee_rate: 0.0012       # 0.40% per side (taker) 0.25% (maker)
+  slippage_bps: 3
+  fee_edge_buffer: 1.05       # require TP to clear fees by 5%
+
+sweep:
+  price_start: 0.60
+  price_stop: 1.20
+  price_step: 0.01
+  growth_start: 0.1
+  growth_stop: 4.0
+  growth_step: 0.1
+  hold_bars: 96     # ~1 day on 15m
+
+capital_sweep_sl:
+  invest_start: 1000
+  invest_stop: 1200
+  invest_step: 25.0
+  growth_start: 3.5
+  growth_stop: 5.0
+  growth_step: 0.1
+  stop_loss_pct: 2.0
+
